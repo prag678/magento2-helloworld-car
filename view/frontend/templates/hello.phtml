@@ -1,0 +1,21 @@
+<?php $cars = $block->getAllCars(); ?>
+<form method="post" action="<?= $block->getAddCarPostUrl() ?>">
+    <input type="text" name="manufacturer" placeholder="Manufacturer" required>
+    <input type="text" name="model" placeholder="Model" required>
+    <button type="submit">Add Car</button>
+</form>
+<hr>
+<?php if (count($cars)): ?>
+    <table border="1">
+        <tr><th>ID</th><th>Manufacturer</th><th>Model</th></tr>
+        <?php foreach ($cars as $car): ?>
+            <tr>
+                <td><?= $car->getId() ?></td>
+                <td><?= $car->getManufacturer() ?></td>
+                <td><?= $car->getModel() ?></td>
+            </tr>
+        <?php endforeach; ?>
+    </table>
+<?php else: ?>
+    <p>No cars yet.</p>
+<?php endif; ?>
